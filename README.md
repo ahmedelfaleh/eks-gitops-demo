@@ -13,6 +13,20 @@ runs in the cluster.
   zone spreading, PodDisruptionBudget
 - CI on every push: `terraform fmt` / `validate` and Kubernetes schema checks (kubeconform)
 
+## Screenshots
+
+Argo CD after `terraform apply`: the sample app synced from Git, all resources healthy.
+
+![Argo CD hello app synced and healthy](docs/images/argocd-hello.png)
+
+GitOps in action: `replicas: 2` changed to `3` in Git and pushed. Argo CD synced the new commit
+and created the third pod with no `kubectl apply`.
+
+![Argo CD scaling the app to 3 replicas after a git push](docs/images/argocd-gitops-scale.png)
+
+Tested on EKS 1.35 with Argo CD v3.6 (argo-cd chart 10.20.2): 62 resources created and destroyed
+cleanly.
+
 ## Architecture
 
 ```mermaid

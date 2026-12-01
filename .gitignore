@@ -6,3 +6,5 @@
 crash.log
 .terraform.tfstate.lock.info
 kubeconfig*
+tfplan
+*.tfplan
