@@ -48,11 +48,11 @@ variable "gitops_target_revision" {
 variable "argocd_chart_version" {
   description = "argo-cd Helm chart version. Check with: helm search repo argo/argo-cd"
   type        = string
-  default     = "9.1.0"
+  default     = "10.20.2"
 }
 
 variable "argocd_apps_chart_version" {
   description = "argocd-apps Helm chart version. Check with: helm search repo argo/argocd-apps"
   type        = string
-  default     = "2.0.2"
+  default     = "2.0.10"
 }
